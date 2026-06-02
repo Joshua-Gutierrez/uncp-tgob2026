@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Facultad {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nombre       String
+  encargado    String?
+  email        String?
+  especialidad String[]
+  solicitudes  Solicitud[]
+  moderadores  Moderador[]
+
+  @@map("facultades")
+}
+
+model Moderador {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nombre      String
+  email       String    @unique
+  rol         String    @default("Facultad")
+  facultad_id String?   @db.Uuid
+  facultad    Facultad? @relation(fields: [facultad_id], references: [id])
+
+  @@map("moderadores")
+}
+
+model Solicitud {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  usuario_id     String
+  categoria      String
+  descripcion    String?
+  foto_url       String?
+  tipo_ubicacion String?
+  estado         String    @default("Pendiente")
+  idioma         String    @default("es")
+  latitud        Float?
+  longitud       Float?
+  facultad_id    String?   @db.Uuid
+  facultad       Facultad? @relation(fields: [facultad_id], references: [id])
+  created_at     DateTime  @default(now())
+
+  @@map("solicitudes")
+}
