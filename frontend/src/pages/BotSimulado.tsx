@@ -108,6 +108,7 @@ export default function BotSimulado() {
         descripcion,
         idioma,
         tipo_ubicacion: tipoUbicacion,
+        ubicacion_texto: tipoUbicacion === 'TEXTO' ? ubicacionTexto : null,
       }
       if (latitud && longitud) {
         payload.latitud  = latitud

@@ -28,6 +28,10 @@ export class CreateSolicitudDto {
     tipo_ubicacion?: string;
 
     @IsOptional()
+    @IsString()
+    ubicacion_texto?: string;
+
+    @IsOptional()
     @IsIn(['es', 'qu'])
     idioma?: string;
 }

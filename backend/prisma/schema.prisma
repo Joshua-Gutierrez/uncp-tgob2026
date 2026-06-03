@@ -38,6 +38,7 @@ model Solicitud {
   descripcion    String?
   foto_url       String?
   tipo_ubicacion String?
+  ubicacion_texto String?
   estado         String    @default("Pendiente")
   idioma         String    @default("es")
   latitud        Float?
