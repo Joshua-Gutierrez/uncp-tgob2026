@@ -6,8 +6,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: ['http://localhost:5173', 'https://transformagob.vercel.app'],
-    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    origin: [
+      'http://localhost:5173',
+      'https://uncp-tgob2026.vercel.app',
+      /\.vercel\.app$/,
+    ],
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   });
 
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
