@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import {
     FiMessageSquare, FiMap, FiCheckCircle,
-    FiArrowRight, FiMapPin, FiUsers, FiSearch,
-    FiDroplet, FiHome, FiActivity, FiBook
+    FiArrowRight, FiUsers, FiSearch, FiHome, FiActivity, FiBook
 } from 'react-icons/fi'
 import { HiOutlineAcademicCap, HiOutlineScale } from 'react-icons/hi'
 import { GiCow, GiWheat } from 'react-icons/gi'

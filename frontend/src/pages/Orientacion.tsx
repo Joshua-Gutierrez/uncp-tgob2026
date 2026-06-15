@@ -1,14 +1,14 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
     FiCheckCircle, FiAlertCircle, FiArrowRight,
-    FiMessageSquare, FiUsers, FiClock, FiFileText,
+    FiMessageSquare, FiUsers,  FiFileText,
     FiLayers, FiTarget
 } from 'react-icons/fi'
 import {
     HiOutlineAcademicCap, HiOutlineOfficeBuilding
 } from 'react-icons/hi'
-import { MdOutlineAgriculture } from 'react-icons/md'
+
 import { GiCow, GiWheat } from 'react-icons/gi'
 import { FaBalanceScale } from 'react-icons/fa'
 
